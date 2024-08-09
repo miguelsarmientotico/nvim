@@ -1,3 +1,11 @@
 vim.o.number = true
 vim.o.relativenumber = true
 vim.g.mapleader = " "
+vim.o.termguicolors = true
+vim.o.clipboard = "unnamedplus"
+vim.o.signcolumn = 'yes'
+vim.o.smartindent = true
+vim.o.autoindent = true
+vim.o.smarttab = true
+vim.o.wildmode = 'longest,list,full'
+vim.o.splitbelow = true
