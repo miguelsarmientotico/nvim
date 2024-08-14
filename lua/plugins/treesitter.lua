@@ -21,6 +21,7 @@ return {
       "python",
       "vue",
       "yaml",
+      "tsx",
     },
     highlight = {
       enable = true,
