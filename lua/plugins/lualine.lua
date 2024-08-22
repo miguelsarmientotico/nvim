@@ -6,10 +6,13 @@ return{
       globalstatus = true,
     },
     sections = {
-      lualine_c={{"filename", file_status = true, path = 1,}},
+      lualine_c={"filename"},
     },
     inactive_winbar = {
-      lualine_c={"filename"},
+      lualine_c={{"filename", file_status = true, path = 1,}},
+    },
+    winbar = {
+      lualine_c={{"filename", file_status = true, path = 1,}},
     },
   },
 }

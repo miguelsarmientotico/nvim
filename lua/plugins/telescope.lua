@@ -3,6 +3,7 @@ return {
   event = 'VeryLazy',
   dependencies = {
     "nvim-lua/plenary.nvim",
+    "nvim-lua/plenary.nvim",
     "nvim-telescope/telescope-file-browser.nvim",
     {
       'nvim-telescope/telescope-fzf-native.nvim',
@@ -77,6 +78,13 @@ return {
           end
         })
       end
+    },
+    {
+      "<leader>bs",
+      function()
+        require('telescope.builtin').live_grep()
+      end,
+      desc = "Telescope Find strings",
     },
     {
       "<leader>pf",
