@@ -54,8 +54,10 @@ vim.keymap.set('', '<C-S-l>', ':tabprevious<cr>', {
   desc = "Movement Tab right",
 }) -- Movimiento derecha
 
+--  Cierra el buffer actual
 vim.keymap.set('n', '<leader>bd', ':bd!<cr>', {desc = "Close current buffer" })
 
+--  Refresh el buffer actual
 vim.keymap.set('', '<leader>rr', ':source %<cr>', { desc = "Source the current file" })
 
 vim.keymap.set('v', '>', '>gv', { desc = "after tab in re-select the same"})
