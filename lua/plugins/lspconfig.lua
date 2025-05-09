@@ -12,12 +12,122 @@ return {
             local opts = {buffer = bufnr}
             vim.keymap.set('n', 'K', vim.lsp.buf.hover, opts)
         end
-        local function configure_lsp(server_name, config)
-            lspconfig[server_name].setup(vim.tbl_extend("force", {
-                on_attach = on_attach,
-                capabilities = require('cmp_nvim_lsp').default_capabilities(), -- Si usas nvim-cmp
-            }, config or {}))
+
+        local function configure_lsp(server_name)
+            if lspconfig[server_name] then
+                lspconfig[server_name].setup({
+                    on_attach = on_attach,
+                    capabilities = require('cmp_nvim_lsp').default_capabilities(), -- Si usas nvim-cmp
+                })
+                print("LSP activado: " .. server_name)
+            else
+                print("Error: LSP no encontrado -> " .. server_name)
+            end
         end
+
+
+        local angular = function ()
+
+        end
+        local vue = function ()
+
+        end
+        local react = function ()
+
+        end
+        local nest = function ()
+
+        end
+        local spring_boot = function ()
+
+        end
+        local fastapi = function ()
+
+        end
+        local laravel = function ()
+
+        end
+        local symfony = function ()
+
+        end
+        local net = function ()
+
+        end
+        local fiber = function ()
+
+        end
+        local rocket = function ()
+
+        end
+        local typescript = function ()
+
+        end
+        local javascript = function ()
+
+        end
+        local java = function ()
+
+        end
+        local python = function ()
+
+        end
+        local php = function ()
+
+        end
+        local csharp = function ()
+
+        end
+        local go = function ()
+
+        end
+        local rust = function ()
+
+        end
+        local switchConfiguration = {
+            ["ANGULAR"] = angular,
+            ["VUE"] = vue,
+            ["REACT"] = react,
+            ["NEST"] = nest,
+            ["SPRING_BOOT"] = spring_boot,
+            ["FASTAPI"] = fastapi,
+            ["LARAVEL"] = laravel,
+            ["SYMFONY"] = symfony,
+            ["NET"] = net,
+            ["FIBER"] = fiber,
+            ["ROCKET"] = rocket,
+            ["TYPESCRIPT"] = typescript,
+            ["JAVASCRIPT"] = javascript,
+            ["JAVA"] = java,
+            ["PYTHON"] = python,
+            ["PHP"] = php,
+            ["CSHARP"] = csharp,
+            ["GO"] = go,
+            ["RUST"] = rust,
+        }
+
+        local function configure_tools(configuration)
+            if switchConfiguration[configuration] then
+                switchConfiguration[configuration]()
+            else
+                print("Opción no válida")
+            end
+        end
+
+        vim.api.nvim_create_user_command(
+            "LspActive",
+            function(args)
+                configure_tools(args.args)
+            end,
+            { nargs = 1 } -- Solo acepta un argumento (el nombre del servidor)
+        )
+
+        vim.api.nvim_create_user_command(
+            "LspActive",
+            function(args)
+                configure_lsp(args.args)
+            end,
+            { nargs = 1 } -- Solo acepta un argumento (el nombre del servidor)
+        )
 
         local project_type_cache = nil
 
@@ -59,8 +169,6 @@ return {
                 detected_type = "java"
             elseif vim.fn.filereadable("build.gradle") == 1 or vim.fn.filereadable("build.gradle.kts") == 1 then
                 detected_type = "kotlin"
-            elseif vim.fn.filereadable("go.mod") == 1 then
-                detected_type = "go"
             elseif vim.fn.filereadable("requirements.txt") == 1 or vim.fn.filereadable("pyproject.toml") == 1 then
                 detected_type = "python"
             elseif vim.fn.filereadable("composer.json") == 1 then
@@ -81,9 +189,9 @@ return {
             return detected_type
         end
 
-        configure_lsp("docker_compose_language_service", {})
-        configure_lsp("dockerls", {})
-        configure_lsp("yamlls", {})
+        --configure_lsp("docker_compose_language_service", {})
+        --configure_lsp("dockerls", {})
+        --configure_lsp("yamlls", {})
         local function setup_lsp_by_project_type()
             local project_type = detect_project_type()
             if project_type == "angular" then
@@ -95,7 +203,7 @@ return {
                 configure_lsp("tailwindcss", {})
                 configure_lsp("jsonls", {})
             elseif project_type == "react" or project_type == "typescript" or project_type == "nestjs" then
-                configure_lsp("vtsls", {})
+                configure_lsp("ts_ls", {})
                 configure_lsp("eslint", {})
                 configure_lsp("html", {})
                 configure_lsp("cssls", {})
@@ -120,8 +228,6 @@ return {
                 configure_lsp("kotlin_language_server", {})
                 configure_lsp("gradle_ls", {})
                 configure_lsp("lemminx", {})
-            elseif project_type == "go" then
-                configure_lsp("gopls", {})
             elseif project_type == "python" then
                 configure_lsp("pylsp", {})
             elseif project_type == "laravel" then

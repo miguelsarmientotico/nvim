@@ -18,6 +18,7 @@ return {
                 "volar",
                 "vtsls",
                 "eslint",
+                "ts_ls",
                 --  backend
                 "jdtls",
                 "gradle_ls",
@@ -27,7 +28,6 @@ return {
                 "pylsp",
                 "phpactor",
                 "apex_ls",
-                "gopls",
                 --  servidores
                 "terraform_lsp",
                 "nginx_language_server",
@@ -39,5 +39,18 @@ return {
                 "jsonls",
             },
         })
+        require("mason-lspconfig").setup()
+        require("mason-lspconfig").setup_handlers({
+				function(server_name)
+					--if server_name == "tsserver" then
+						--server_name = "ts_ls"
+					--end
+					local capabilities = require("cmp_nvim_lsp").default_capabilities()
+					require("lspconfig")[server_name].setup({
+
+						capabilities = capabilities,
+					})
+				end,
+			})
     end,
 }
