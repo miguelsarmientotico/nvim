@@ -46,6 +46,20 @@ function M.setup()
       ls.change_choice(1)
     end
   end)
+
+  -- Carga modular de snippets
+  local function load_snippets(ft)
+    local ok, snippets = pcall(require, "config.snippet.configs." .. ft)
+    if ok then
+      ls.add_snippets(ft, snippets)
+      print("Snippets cargados para: " .. ft)
+    else
+      print("No se pudo cargar el archivo de snippets para: " .. ft)
+    end
+  end
+
+  -- Cargar snippets para "all" y otros lenguajes aquí
+  load_snippets("all")
 end
 
 return M
