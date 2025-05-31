@@ -1,6 +1,5 @@
 return {
   "jay-babu/mason-null-ls.nvim",
-  version = "v1.32.0",
   dependencies = {
     "nvimtools/none-ls.nvim",
     "williamboman/mason.nvim",

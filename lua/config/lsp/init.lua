@@ -1,124 +1,93 @@
 local M = {}
 
-local common = require("config.lsp.common")
+local yaml = require("lyaml")
+
 local stacks = {
   nvim = require("config.lsp.stacks.nvim"),
   angular = require("config.lsp.stacks.angular"),
-}
-local enabled_servers = {
-}
-local all_possible_reattach = {
-  nvim = true,
-}
-local all_possible_servers = {
-  nvim = true,
-  angular = true, -- Asumiendo que 'angular' es un LSP name reconocido por lspconfig o tu stack.
-  -- Agrega aquí todos los LSPs que usas o podrías usar.
-  -- No necesitas ponerlos en 'enabled_servers_on_startup' a menos que quieras que se carguen al inicio.
-}
-local temp = {
-  "cssls",
-  "css_variables",
-  "cssmodules_ls",
-  "tailwindcss",
-  "html",
-  "angularls",
-  --"volar",
-  "vtsls",
-  "eslint",
-  "ts_ls",
-  "jdtls",
-  "gradle_ls",
-  "lemminx",
-  "kotlin_language_server",
-  "csharp_ls",
-  "pylsp",
-  "phpactor",
-  --"apex_ls",
-  "nginx_language_server",
-  "docker_compose_language_service",
-  "dockerls",
-  "ansiblels",
-  "yamlls",
-  "jsonls",
 }
 
 M.setup = function()
   require("mason-lspconfig").setup({
     ensure_installed = {
+      "cssls",
+      "css_variables",
+      "cssmodules_ls",
+      "tailwindcss",
+      "html",
       "angularls",
+      --"volar",
+      "vtsls",
+      "eslint",
+      "ts_ls",
+      "jdtls",
+      "gradle_ls",
+      "lemminx",
+      "kotlin_language_server",
+      "csharp_ls",
+      "pylsp",
+      "phpactor",
+      --"apex_ls",
+      "nginx_language_server",
+      "docker_compose_language_service",
+      "dockerls",
+      "ansiblels",
+      "yamlls",
+      "jsonls",
     },
-    automatic_enable = {
-      "lua_ls",
-    },
+    automatic_enable = false,
   })
-  vim.lsp.config('lua_ls', {
-    on_attach = common.on_attach,
-    capabilities = common.capabilities,
-    settings = {
-      Lua = {
-        diagnostics = {
-          -- Suprime advertencias sobre variables globales no definidas.
-          -- ¡Es CRÍTICO para `vim`! Sin esto, lua_ls advertirá sobre `vim` como global desconocido.
-          globals = {'vim'},
-        },
-        workspace = {
-          -- Indíca a lua_ls dónde encontrar las librerías de Neovim.
-          -- '@runtime/lua' es una ruta especial que lua_ls entiende para el runtime de Neovim.
-          -- Si esto no funciona, puedes necesitar la ruta absoluta a tu directorio de runtime de Neovim.
-          library = vim.api.nvim_get_runtime_file("", true), -- <--- Esto es lo más robusto!
-          checkThirdParty = false, -- Opcional: para evitar que verifique dependencias de terceros si es lento
-        },
-        -- Puedes añadir más configuraciones aquí si es necesario
-        telemetry = {
-          enable = false,
-        },
-      },
-    },
-    autostart = true,
-  })
-  vim.api.nvim_create_user_command("LspInit", function(opts)
-    local server_to_init = opts.args:lower()
 
-    if not all_possible_servers[server_to_init] then
-      print("Error: El servidor LSP '" .. server_to_init .. "' no es reconocido o no está listado en 'all_possible_servers'.")
+  local root_dir = vim.fs.root(0, {'.nvimconfig.yaml', '.nvimconfig.yml'})
+  local config_filename = ".nvimconfig.yaml"
+  local project_config_path
+
+  if root_dir then
+    local yaml_file = vim.fs.joinpath(root_dir, ".nvimconfig.yaml")
+    local yml_file = vim.fs.joinpath(root_dir, ".nvimconfig.yml")
+    if vim.fn.filereadable(yaml_file) == 1 then
+      project_config_path = root_dir .. "/" .. ".nvimconfig.yaml"
+      config_filename = ".nvimconfig.yaml"
+    elseif vim.fn.filereadable(yml_file) == 1 then
+      project_config_path = root_dir .. "/" .. ".nvimconfig.yml"
+      config_filename = ".nvimconfig.yml"
+    end
+  end
+
+  local project_lsp_settings
+
+  if project_config_path and vim.fn.filereadable(project_config_path) == 1 then
+    local status, parsed_yaml = pcall(yaml.load, io.open(project_config_path):read("*a"))
+    vim.notify("parsed yaml " .. tostring(parsed_yaml))
+    vim.notify("status yaml " .. tostring(status))
+    if status then
+      project_lsp_settings = parsed_yaml
+      vim.notify("Archivo de configuración " .. config_filename .. " cargado exitosamente.", vim.log.levels.INFO)
+    else
+      vim.notify("Error al cargar " .. project_config_path .. ": " .. parsed_yaml, vim.log.levels.ERROR)
       return
     end
+  else
+    vim.notify("No se encontró " .. config_filename .. " en la raíz del proyecto. Usando LSP por defecto o ninguno.", vim.log.levels.INFO)
+    return
+  end
 
-    -- Verificar si el servidor ya está activo para el buffer actual
-    local clients = vim.lsp.get_clients({ bufnr = 0 })
-    for _, client in pairs(clients) do
-      if client.name == server_to_init then
-        print("El servidor LSP '" .. server_to_init .. "' ya está activo en este buffer.")
-        return
-      end
-    end
+  vim.notify("active_servers" .. tostring(project_lsp_settings.active_servers))
 
-    print("Inicializando servidor LSP: " .. server_to_init)
+  if not project_lsp_settings or not project_lsp_settings.active_servers then
+    vim.notify("El archivo " .. config_filename .. " no tiene la estructura esperada (falta 'active_servers').", vim.log.levels.WARN)
+    return
+  end
 
-    if stacks[server_to_init] then
-      stacks[server_to_init].setup()
+  for _, server_name in ipairs(project_lsp_settings.active_servers) do
+    if stacks[server_name] then
+      stacks[server_name].setup()
+      vim.notify("LSP " .. server_name .. " activado para el proyecto.", vim.log.levels.INFO)
     else
-      print("Error: No se pudo configurar el servidor LSP '" .. server_to_init .. "'. ¿Está bien escrito o Mason lo tiene instalado?")
+      -- Si un servidor está listado en .nvimconfig.yaml pero no tienes su configuración definida en Lua
+      vim.notify("Servidor LSP '" .. server_name .. "' listado en la configuración pero no tiene una función de configuración definida.", vim.log.levels.WARN)
     end
-  end, { nargs = 1, complete = function() return vim.tbl_keys(all_possible_servers) end }) -- Autocompletado
-
-  vim.api.nvim_create_user_command("LspReattach", function(opts)
-    local server_to_init = opts.args:lower()
-
-    if not all_possible_reattach[server_to_init] then
-      print("Error: El servidor LSP '" .. server_to_init .. "' no es reconocido o no está listado en 'all_possible_servers'.")
-      return
-    end
-
-    print("Inicializando servidor LSP: " .. server_to_init)
-
-    if stacks[server_to_init] then
-      stacks[server_to_init].reattach_buffers()
-    else
-      print("Error: No se pudo configurar el servidor LSP '" .. server_to_init .. "'. ¿Está bien escrito o Mason lo tiene instalado?")
-    end
-  end, { nargs = 1, complete = function() return vim.tbl_keys(all_possible_reattach) end }) -- Autocompletado
+  end
 end
 
 return M

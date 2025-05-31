@@ -1,6 +1,5 @@
 return {
   "jay-babu/mason-nvim-dap.nvim",
-  version = "v1.32.0",
   dependencies = {
     "mfussenegger/nvim-dap",
     "williamboman/mason.nvim",
