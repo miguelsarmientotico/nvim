@@ -5,6 +5,17 @@ local yaml = require("lyaml")
 local stacks = {
   nvim = require("config.lsp.stacks.nvim"),
   angular = require("config.lsp.stacks.angular"),
+  react = require("config.lsp.stacks.react"),
+  vuejs = require("config.lsp.stacks.vuejs"),
+  nodejs = require("config.lsp.stacks.nodejs"),
+  java = require("config.lsp.stacks.java"),
+  php = require("config.lsp.stacks.php"),
+  python = require("config.lsp.stacks.python"),
+  csharp = require("config.lsp.stacks.csharp"),
+  rust = require("config.lsp.stacks.rust"),
+  go = require("config.lsp.stacks.go"),
+  cobol = require("config.lsp.stacks.cobol"),
+  dart = require("config.lsp.stacks.dart"),
 }
 
 M.setup = function()
@@ -16,10 +27,9 @@ M.setup = function()
       "tailwindcss",
       "html",
       "angularls",
-      --"volar",
+      "vue_ls",
       "vtsls",
       "eslint",
-      "ts_ls",
       "jdtls",
       "gradle_ls",
       "lemminx",
@@ -34,6 +44,13 @@ M.setup = function()
       "ansiblels",
       "yamlls",
       "jsonls",
+      "intelephense",
+      "csharp_ls",
+      "gopls",
+      "rust_analyzer",
+      "pyright",
+      "csharp_ls",
+      "cobol_ls",
     },
     automatic_enable = false,
   })
@@ -72,14 +89,14 @@ M.setup = function()
     return
   end
 
-  vim.notify("active_servers" .. tostring(project_lsp_settings.active_servers))
+  vim.notify("active_lsp_servers" .. tostring(project_lsp_settings.active_lsp_servers))
 
-  if not project_lsp_settings or not project_lsp_settings.active_servers then
-    vim.notify("El archivo " .. config_filename .. " no tiene la estructura esperada (falta 'active_servers').", vim.log.levels.WARN)
+  if not project_lsp_settings or not project_lsp_settings.active_lsp_servers then
+    vim.notify("El archivo " .. config_filename .. " no tiene la estructura esperada (falta 'active_lsp_servers').", vim.log.levels.WARN)
     return
   end
 
-  for _, server_name in ipairs(project_lsp_settings.active_servers) do
+  for _, server_name in ipairs(project_lsp_settings.active_lsp_servers) do
     if stacks[server_name] then
       stacks[server_name].setup()
       vim.notify("LSP " .. server_name .. " activado para el proyecto.", vim.log.levels.INFO)

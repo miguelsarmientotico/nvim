@@ -6,6 +6,7 @@ return {
     "williamboman/mason.nvim",
     "neovim/nvim-lspconfig",
     "hrsh7th/cmp-nvim-lsp",
+    "mfussenegger/nvim-jdtls",
   },
   --event = "VeryLazy",
   event = { "BufReadPre", "BufNewFile" },

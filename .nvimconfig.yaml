@@ -1,2 +1,8 @@
-active_servers:
+active_lsp_servers:
+  - nvim
+active_dap_servers:
+  - nvim
+active_linters:
+  - nvim
+active_formatters:
   - nvim

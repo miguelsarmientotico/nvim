@@ -22,6 +22,7 @@ return {
       "vue",
       "yaml",
       "tsx",
+      "dart",
     },
     highlight = {
       enable = true,

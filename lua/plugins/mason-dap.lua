@@ -1,30 +1,17 @@
 return {
   "jay-babu/mason-nvim-dap.nvim",
   dependencies = {
-    "mfussenegger/nvim-dap",
     "williamboman/mason.nvim",
+    "williamboman/mason-lspconfig.nvim",
+    "mfussenegger/nvim-dap",
+    "nvim-neotest/nvim-nio",
+    "rcarriga/nvim-dap-ui",
+    "jbyuki/one-small-step-for-vimkind",
+    "mxsdev/nvim-dap-vscode-js",
   },
-  config = function()
-    require("mason-nvim-dap").setup({
-      ensure_installed = {
-        "python",
-        "node2",
-        "bash",
-      },
-      automatic_setup = true,
-    })
-        --[[
-    require("mason-nvim-dap").setup_handlers({
-      function(source_name)
-        require("mason-nvim-dap.automatic_setup")(source_name)
-      end,
-    })
-    require("mason-nvim-dap").setup_handlers = {
-      python = function(source_name, opts)
-        -- ejemplo: configurar nvim-dap-python u otra lógica
-      end,
-    }
-        ]]--
-  end,
+  --event = "VeryLazy",
+  event = { "BufReadPre", "BufNewFile" },
+  main = "config.dap",
+  config = true,
 }
 
