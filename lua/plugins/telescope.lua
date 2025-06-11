@@ -1,5 +1,5 @@
 return {
-  "nvim-telescope/telescope.nvim",
+  "nvim-telescope/telescope.nvim", tag = '0.1.8',
   event = 'VeryLazy',
   dependencies = {
     "nvim-lua/plenary.nvim",
@@ -26,42 +26,48 @@ return {
   end,
   keys = {
     {
-      "<leader>pp",
+      "<leader>p",
+      function()
+      end,
+      desc = "Telescope Commands",
+    },
+    {
+      "<leader>pz",
       function()
         require('telescope.builtin').git_files({ show_untracked = true })
       end,
       desc = "Telescope Git Files",
     },
     {
-      "<leader>pe",
+      "<leader>px",
       function()
         require("telescope.builtin").buffers()
       end,
       desc = "Telescope buffers",
     },
     {
-      "<leader>gs",
+      "<leader>pc",
       function()
         require("telescope.builtin").git_status()
       end,
       desc = "Telescope Git status",
     },
     {
-      "<leader>gc",
+      "<leader>pv",
       function()
         require("telescope.builtin").git_bcommits()
       end,
-      desc = "Telescope Git status",
+      desc = "Telescope Git log",
     },
     {
-      "<leader>gb",
+      "<leader>pb",
       function()
         require("telescope.builtin").git_branches()
       end,
       desc = "Telescope Git branches",
     },
     {
-      "<leader>rp",
+      "<leader>pl",
       function()
         require("telescope.builtin").find_files({
           prompt_title = "Plugins",
@@ -80,28 +86,28 @@ return {
       end
     },
     {
-      "<leader>bs",
+      "<leader>pq",
       function()
         require('telescope.builtin').live_grep()
       end,
       desc = "Telescope Find strings",
     },
     {
-      "<leader>pf",
+      "<leader>pw",
       function()
         require('telescope.builtin').find_files()
       end,
       desc = "Telescope Find Files",
     },
     {
-      "<leader>ph",
+      "<leader>pe",
       function()
         require("telescope.builtin").help_tags()
       end,
       desc = "Telescope Help"
     },
     {
-      "<leader>bb",
+      "<leader>pr",
       function()
         require("telescope").extensions.file_browser.file_browser({ path = "%:h:p", select_buffer = true })
       end,

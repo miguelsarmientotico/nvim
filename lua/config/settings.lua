@@ -9,3 +9,4 @@ vim.o.autoindent = true
 vim.o.smarttab = true
 vim.o.wildmode = 'longest,list,full'
 vim.o.splitbelow = true
+vim.o.sessionoptions="blank,buffers,curdir,folds,help,tabpages,winsize,winpos,terminal,localoptions"
