@@ -4,6 +4,8 @@ M.setup = function()
 
   local project_name = vim.fn.fnamemodify(vim.fn.getcwd(), ':p:h:t')
 
+  local asdf_java_path = vim.fn.system('asdf which java'):gsub('%s+', '')
+  vim.notify(asdf_java_path)
   local home = vim.fn.expand("~")
   local jar_dir = home .. '/.local/share/nvim/mason/packages/jdtls/plugins/org.eclipse.equinox.launcher_1.7.0.v20250331-1702.jar'
   local configuration_dir = home .. '/.local/share/nvim/mason/packages/jdtls/config_linux'
@@ -14,7 +16,7 @@ M.setup = function()
     cmd = {
 
       -- 💀
-      'java', -- or '/path/to/java21_or_newer/bin/java'
+      asdf_java_path, -- or '/path/to/java21_or_newer/bin/java'
       -- depends on if `java` is in your $PATH env variable and if it points to the right version.
 
       '-Declipse.application=org.eclipse.jdt.ls.core.id1',
@@ -59,6 +61,18 @@ M.setup = function()
     -- for a list of options
     settings = {
       java = {
+        configuration = {
+          runtimes = {
+            {
+              name = "JavaSE-17",
+              path = "~/.asdf/installs/java/corretto-17.0.16.8.1/"
+            },
+            {
+              name = "JavaSE-11",
+              path = "~/.asdf/installs/java/corretto-11.0.28.6.1/"
+            }
+          }
+        }
       }
     },
 

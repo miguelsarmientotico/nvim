@@ -10,6 +10,7 @@ local stacks = {
   nodejs = require("config.lsp.stacks.nodejs"),
   java = require("config.lsp.stacks.java"),
   php = require("config.lsp.stacks.php"),
+  laravel = require("config.lsp.stacks.laravel"),
   python = require("config.lsp.stacks.python"),
   csharp = require("config.lsp.stacks.csharp"),
   rust = require("config.lsp.stacks.rust"),
